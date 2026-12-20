@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXAM PREP. — Your Preparation, Our Mission!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #101828;
+      --navy-soft: #1d2939;
+      --primary: #2563EB;
+      --primary-hover: #1d4ed8;
+      --sky: #38BDF8;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --green: #16A34A;
+      --green-bg: #DCFCE7;
+      --red: #DC2626;
+      --red-bg: #FEE2E2;
+      --orange: #F59E0B;
+      --orange-bg: #FEF3C7;
+      --purple: #7C3AED;
+      --purple-bg: #EDE9FE;
+      --card-r: 12px;
+      --btn-r: 8px;
+      --shadow: 0 1px 3px rgba(16,24,40,0.06), 0 1px 2px rgba(16,24,40,0.04);
+    }
+    body.dark {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-2: #1E293B;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: #1F2937;
+      --green-bg: rgba(22,163,74,0.16);
+      --red-bg: rgba(220,38,38,0.16);
+      --orange-bg: rgba(245,158,11,0.16);
+      --purple-bg: rgba(124,58,237,0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; border-radius: var(--btn-r); font-weight: 600; transition: 0.15s ease; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    input, select, textarea {
+      width: 100%; padding: 9px 12px; border-radius: var(--btn-r);
+      border: 1px solid var(--border); background: var(--surface); font-size: 14px;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(37,99,235,0.25); border-color: var(--primary); }
+
+    /* Splash Screens */
+    .splash-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: linear-gradient(135deg, #101828 0%, #0f172a 55%, #172554 100%);
+      color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px;
+    }
+    .splash-logo-box {
+      width: 84px; height: 84px; border-radius: 20px;
+      background: rgba(37,99,235,0.22); border: 1px solid rgba(56,189,248,0.45);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+      box-shadow: 0 12px 32px rgba(37,99,235,0.35);
+    }
+    .splash-title { font-size: 36px; font-weight: 800; letter-spacing: 0.5px; }
+    .splash-title span { color: var(--sky); }
+    .splash-tag { color: #CBD5E1; margin-top: 6px; font-size: 15px; }
+    .splash-bar { width: 220px; height: 4px; background: rgba(255,255,255,0.15); border-radius: 999px; margin-top: 22px; overflow: hidden; }
+    .splash-fill { height: 100%; width: 100%; background: var(--sky); animation: loadbar 3s linear forwards; }
+    @keyframes loadbar { from { width: 0%; } to { width: 100%; } }
+
+    /* Layout */
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 255px; background: var(--navy); color: #E2E8F0;
+      display: flex; flex-direction: column; flex-shrink: 0; border-right: 1px solid rgba(255,255,255,0.06);
+    }
+    .brand-box { padding: 18px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 10px; }
+    .brand-mark { width: 38px; height: 38px; border-radius: 10px; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; }
+    .brand-name { font-size: 16px; font-weight: 800; color: #fff; }
+    .brand-name span { color: var(--sky); }
+    .brand-sub { font-size: 11px; color: #94A3B8; }
+    .nav-group { padding: 12px 10px; flex: 1; overflow-y: auto; }
+    .nav-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #64748B; padding: 10px 10px 6px; font-weight: 700; }
+    .nav-btn {
+      width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+      background: transparent; color: #CBD5E1; font-size: 13.5px; font-weight: 500; text-align: left; margin-bottom: 2px;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.06); color: #fff; }
+    .nav-btn.active { background: var(--primary); color: #fff; font-weight: 600; }
+
+    .main-wrap { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .mode-switch { display: inline-flex; background: var(--surface-2); padding: 3px; border-radius: 10px; border: 1px solid var(--border); }
+    .mode-btn { padding: 6px 14px; font-size: 13px; background: transparent; color: var(--muted); border-radius: 7px; }
+    .mode-btn.active { background: var(--primary); color: #fff; }
+
+    .content { padding: 20px; max-width: 1320px; width: 100%; margin: 0 auto; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--card-r); padding: 18px; box-shadow: var(--shadow); }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+
+    .btn-primary { background: var(--primary); color: #fff; padding: 9px 15px; font-size: 13.5px; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-ghost { background: var(--surface-2); color: var(--text); padding: 8px 13px; font-size: 13px; border: 1px solid var(--border); }
+    .btn-green { background: var(--green); color: #fff; padding: 7px 12px; font-size: 12.5px; }
+    .btn-red { background: var(--red); color: #fff; padding: 7px 12px; font-size: 12.5px; }
+    .btn-orange { background: var(--orange); color: #111827; padding: 7px 12px; font-size: 12.5px; }
+
+    .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+    .b-green { background: var(--green-bg); color: var(--green); }
+    .b-red { background: var(--red-bg); color: var(--red); }
+    .b-orange { background: var(--orange-bg); color: #B45309; }
+    .b-blue { background: rgba(37,99,235,0.12); color: var(--primary); }
+    .b-gray { background: var(--surface-2); color: var(--muted); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 12px; text-transform: uppercase; color: var(--muted); background: var(--surface-2); }
+
+    /* CBT */
+    .cbt-layout { display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
+    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+    .pal-btn { height: 36px; border-radius: 8px; font-size: 13px; font-weight: 700; border: 1px solid var(--border); }
+    .p-not-visited { background: var(--surface-2); color: var(--muted); }
+    .p-not-ans { background: var(--red-bg); color: var(--red); border-color: rgba(220,38,38,0.35); }
+    .p-ans { background: var(--green-bg); color: var(--green); border-color: rgba(22,163,74,0.35); }
+    .p-review { background: var(--purple-bg); color: var(--purple); border-color: rgba(124,58,237,0.35); }
+    .p-current { outline: 2.5px solid var(--primary); }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(16,24,40,0.6); z-index: 500;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--card-r); max-width: 680px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 20px; }
+
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; z-index: 9000;
+      background: var(--navy); color: #fff; padding: 11px 16px; border-radius: 10px;
+      border-left: 4px solid var(--sky); font-size: 13.5px; box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .app-shell { flex-direction: column; }
+      .sidebar { width: 100%; }
+      .cbt-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Opening Welcome Splash -->
+  <div id="openingSplash" class="splash-overlay" style="display:none;">
+    <div class="splash-logo-box">
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+      </svg>
+    </div>
+    <div id="splashBrandName" class="splash-title">EXAM <span>PREP.</span></div>
+    <div id="splashTagline" class="splash-tag">Your Preparation, Our Mission!</div>
+    <div class="splash-bar"><div id="splashFill" class="splash-fill"></div></div>
+    <button class="btn-ghost" style="margin-top:18px;color:#fff;background:rgba(255,255,255,0.12);" onclick="closeSplash('openingSplash')">Skip</button>
+  </div>
+
+  <!-- 3-Second TEST CREATOR Splash -->
+  <div id="creatorSplash" class="splash-overlay" style="display:none;">
+    <div class="splash-logo-box">
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2">
+        <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+      </svg>
+    </div>
+    <div class="splash-title">EXAM <span>PREP.</span></div>
+    <div class="splash-tag">Opening Test Creator...</div>
+    <div class="splash-bar"><div class="splash-fill" style="animation-duration:3s;"></div></div>
+  </div>
+
+  <!-- Maintenance Mode Screen (for non-admin / student view) -->
+  <div id="maintenanceScreen" style="display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px;background:var(--bg);">
+    <div class="card" style="max-width:500px;width:100%;text-align:center;padding:32px;">
+      <span class="badge b-orange" style="margin-bottom:12px;">MAINTENANCE MODE</span>
+      <h2 id="maintHeading" style="font-size:22px;margin-bottom:8px;">EXAM PREP. is temporarily under maintenance.</h2>
+      <p id="maintMsg" style="color:var(--muted);margin-bottom:20px;">We are updating tests and study resources. Please check back shortly.</p>
+      <button class="btn-primary" onclick="openAdminBypass()">Admin / Staff Bypass Login</button>
+    </div>
+  </div>
+
+  <div id="mainApp" class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-mark" id="sidebarLogo">EP</div>
+        <div>
+          <div class="brand-name" id="sidebarBrand">EXAM <span>PREP.</span></div>
+          <div class="brand-sub" id="sidebarTag">Your Preparation, Our Mission!</div>
+        </div>
+      </div>
+
+      <div id="adminNav" class="nav-group">
+        <div class="nav-label">My View (Admin)</div>
+        <button class="nav-btn active" data-tab="dashboard" onclick="switchAdminTab('dashboard')">Dashboard</button>
+        <button class="nav-btn" data-tab="testCreator" onclick="triggerTestCreator()">1. TEST CREATOR (3s Splash)</button>
+        <button class="nav-btn" data-tab="createTestFor" onclick="switchAdminTab('createTestFor')">2. Create Test For (Courses)</button>
+        <button class="nav-btn" data-tab="savedTests" onclick="switchAdminTab('savedTests')">3. Saved Tests & History</button>
+        <button class="nav-btn" data-tab="questionBank" onclick="switchAdminTab('questionBank')">Question Bank</button>
+        <button class="nav-btn" data-tab="students" onclick="switchAdminTab('students')">Students & Rankings</button>
+        <button class="nav-btn" data-tab="reports" onclick="switchAdminTab('reports')">Reports & Analytics</button>
+        <button class="nav-btn" data-tab="notes" onclick="switchAdminTab('notes')">Notes Folders</button>
+        <button class="nav-btn" data-tab="settings" onclick="switchAdminTab('settings')">Branding, Splash & Maint.</button>
+      </div>
+
+      <div id="studentNav" class="nav-group" style="display:none;">
+        <div class="nav-label">User View (Student)</div>
+        <button class="nav-btn s-nav active" data-stab="sDash" onclick="switchStudentTab('sDash')">Dashboard</button>
+        <button class="nav-btn s-nav" data-stab="sTests" onclick="switchStudentTab('sTests')">Available & All Tests</button>
+        <button class="nav-btn s-nav" data-stab="sHistory" onclick="switchStudentTab('sHistory')">Test History & Results</button>
+        <button class="nav-btn s-nav" data-stab="sNotes" onclick="switchStudentTab('sNotes')">Notes & PDFs</button>
+        <button class="nav-btn s-nav" data-stab="sBookmarks" onclick="switchStudentTab('sBookmarks')">Bookmarks & Mistakes</button>
+        <button class="nav-btn s-nav" data-stab="sProfile" onclick="switchStudentTab('sProfile')">Student Profile</button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div class="mode-switch">
+            <button id="btnMyView" class="mode-btn active" onclick="setRoleView('admin')">My View (Admin)</button>
+            <button id="btnUserView" class="mode-btn" onclick="setRoleView('student')">User View (Student)</button>
+          </div>
+          <span id="activeStudentPill" class="badge b-blue" style="display:none;"></span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span id="maintBadge" class="badge b-orange" style="display:none;">Maintenance ON</span>
+          <button class="btn-ghost" onclick="toggleDarkMode()">Light / Dark</button>
+          <button class="btn-ghost" onclick="resetDemoData()">Reset Data</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ADMIN PANELS -->
+        <div id="adminPanels">
+          <!-- Dashboard -->
+          <section id="tab-dashboard" class="admin-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+              <div>
+                <h1 style="font-size:22px;font-weight:700;">Admin Control Dashboard</h1>
+                <p style="color:var(--muted);font-size:13.5px;">Connected Courses, Question Bank, Tests, Students & Live Rankings</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn-primary" onclick="triggerTestCreator()">+ Test Creator</button>
+                <button class="btn-ghost" onclick="switchAdminTab('createTestFor')">+ Course / Subject</button>
+                <button class="btn-ghost" onclick="switchAdminTab('students')">View Students</button>
+              </div>
+            </div>
+            <div id="dashStats" class="grid-4" style="margin-bottom:18px;"></div>
+            <div class="grid-2">
+              <div class="card">
+                <h3 style="font-size:15px;font-weight:700;margin-bottom:10px;">Courses & Subject Count</h3>
+                <div id="dashCourseList"></div>
+              </div>
+              <div class="card">
+                <h3 style="font-size:15px;font-weight:700;margin-bottom:10px;">Recent Student Attempts</h3>
+                <div id="dashRecentAttempts"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Create Test For (Courses & Subjects) -->
+          <section id="tab-createTestFor" class="admin-panel" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+              <div>
+                <h1 style="font-size:22px;font-weight:700;">2. Create Test For — Courses & Subjects</h1>
+                <p style="color:var(--muted);font-size:13.5px;">Click any course to see its subjects. Add new courses or subjects anytime—everything syncs automatically.</p>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <input id="newCourseInput" placeholder="New Exam / Course (e.g. MHT-CET)" style="width:210px;" />
+                <button class="btn-primary" onclick="addCourse()">+ Add Course</button>
+              </div>
+            </div>
+
+            <div id="courseButtonsRow" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;"></div>
+            <div id="selectedCourseBox" class="card"></div>
+          </section>
+
+          <!-- 1. Test Creator & Editor -->
+          <section id="tab-testCreator" class="admin-panel" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+              <div>
+                <h1 style="font-size:22px;font-weight:700;">Test Creator, Answer Key & PDFs</h1>
+                <p style="color:var(--muted);font-size:13.5px;">Set course, subject, custom pre-test instructions, questions, answer key, and Question/Answer PDFs.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn-ghost" onclick="saveTestRecord('Draft')">Save as Draft</button>
+                <button class="btn-green" onclick="saveTestRecord('Published')">Save & Publish Now</button>
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom:16px;">
+              <div class="grid-3" style="margin-bottom:12px;">
+                <div>
+                  <label style="font-size:12.5px;font-weight:600;">Course</label>
+                  <select id="tcCourse" onchange="populateTcSubjects()"></select>
+                </div>
+                <div>
+                  <label style="font-size:12.5px;font-weight:600;">Subject</label>
+                  <select id="tcSubject"></select>
+                </div>
+                <div>
+                  <label style="font-size:12.5px;font-weight:600;">Chapter / Topic</label>
+                  <input id="tcChapter" placeholder="e.g. Units & Measurements" />
+                </div>
+              </div>
+
+              <div class="grid-3" style="margin-bottom:12px;">
+                <div>
+                  <label style="font-size:12.5px;font-weight:600;">Test Title</label>
+                  <input id="tcTitle" placeholder="e.g. JEE Main Physics Mock 01" />
+                </div>
+                <div>
+                  <label style="font-size:12.5px;font-weight:600;">Duration (Minutes)</label>
+                  <input id="tcDuration" type="number" value="60" min="1" />
+                </div>
+                <div>
+                  <label style="font-size:12.5px;font-weight:600;">Marking (+Correct / -Wrong)</label>
+                  <div style="display:flex;gap:8px;">
+                    <input id="tcPlus" type="number" value="4" />
+                    <input id="tcMinus" type="number" value="1" />
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-bottom:12px;">
+                <label style="font-size:12.5px;font-weight:600;">Custom Pre-Test Instructions (Shown right before student enters exam)</label>
+                <textarea id="tcInstructions" rows="3" placeholder="Write custom exam instructions for students..."></textarea>
+              </div>
+
+              <div class="grid-2">
+                <div>
+                  <label style="font-size:12.5px;font-weight:600;">Attach Question PDF (Optional)</label>
+                  <input id="tcQPdf" type="file" accept="application/pdf" />
+                  <div id="tcQPdfName" style="font-size:12px;color:var(--muted);margin-top:4px;"></div>
+                </div>
+                <div>
+                  <label style="font-size:12.5px;font-weight:600;">Attach Answer Sheet PDF (Optional)</label>
+                  <input id="tcAPdf" type="file" accept="application/pdf" />
+                  <div id="tcAPdfName" style="font-size:12px;color:var(--muted);margin-top:4px;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+                <h3 style="font-size:16px;font-weight:700;">Questions & Answer Key (<span id="tcQCount">0</span>)</h3>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn-ghost" onclick="openQbPicker()">+ Pick from Question Bank</button>
+                  <button class="btn-primary" onclick="addBlankQuestion()">+ Add Question</button>
+                </div>
+              </div>
+              <div id="tcQuestionsList"></div>
+            </div>
+          </section>
+
+          <!-- 3. Saved Tests & History -->
+          <section id="tab-savedTests" class="admin-panel" style="display:none;">
+            <div style="margin-bottom:16px;">
+              <h1 style="font-size:22px;font-weight:700;">3. Saved Tests & Test History</h1>
+              <p style="color:var(--muted);font-size:13.5px;">Every course includes Test History (with dates) and dynamic Subject buttons. Publish directly to the test's course & subject.</p>
+            </div>
+            <div id="savedCourseTabs" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;"></div>
+            <div id="savedSubButtons" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;"></div>
+            <div id="savedTestsContainer"></div>
+          </section>
+
+          <!-- Question Bank -->
+          <section id="tab-questionBank" class="admin-panel" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+              <div>
+                <h1 style="font-size:22px;font-weight:700;">Question Bank</h1>
+                <p style="color:var(--muted);font-size:13.5px;">Create once and reuse across tests.</p>
+              </div>
+              <button class="btn-primary" onclick="openNewQbModal()">+ New Question</button>
+            </div>
+            <div class="card">
+              <div id="qbList"></div>
+            </div>
+          </section>
+
+          <!-- Students & Rankings -->
+          <section id="tab-students" class="admin-panel" style="display:none;">
+            <div style="margin-bottom:16px;">
+              <h1 style="font-size:22px;font-weight:700;">Students Panel & Rankings</h1>
+              <p style="color:var(--muted);font-size:13.5px;">Click a course to view only that course's students, total count, and live ranking.</p>
+            </div>
+            <div id="studentCourseFilterBtns" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;"></div>
+            <div class="card">
+              <div id="studentsSummaryBar" style="margin-bottom:12px;font-weight:600;"></div>
+              <div style="overflow-x:auto;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Rank</th>
+                      <th>Student Name</th>
+                      <th>Account ID</th>
+                      <th>Course</th>
+                      <th>Tests Attempted</th>
+                      <th>Total Score</th>
+                      <th>Accuracy</th>
+                    </tr>
+                  </thead>
+                  <tbody id="studentsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Reports -->
+          <section id="tab-reports" class="admin-panel" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+              <div>
+                <h1 style="font-size:22px;font-weight:700;">Reports & Class Performance</h1>
+                <p style="color:var(--muted);font-size:13.5px;">Attempt summary, averages, and CSV export.</p>
+              </div>
+              <button class="btn-primary" onclick="exportAttemptsCsv()">Export CSV</button>
+            </div>
+            <div class="card" style="overflow-x:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Test</th>
+                    <th>Course / Subject</th>
+                    <th>Date</th>
+                    <th>Score</th>
+                    <th>Accuracy</th>
+                  </tr>
+                </thead>
+                <tbody id="reportsTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Notes Folders -->
+          <section id="tab-notes" class="admin-panel" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+              <div>
+                <h1 style="font-size:22px;font-weight:700;">Notes Folders & Study Files</h1>
+                <p style="color:var(--muted);font-size:13.5px;">Organize notes and PDFs in folders for students.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input id="noteFolderName" placeholder="Folder Name (e.g. Formula Sheets)" style="width:200px;" />
+                <button class="btn-primary" onclick="addNoteFolder()">+ Add Folder</button>
+              </div>
+            </div>
+            <div class="card" style="margin-bottom:16px;">
+              <h3 style="font-size:15px;font-weight:700;margin-bottom:10px;">Add Note to Folder</h3>
+              <div class="grid-3">
+                <select id="noteFolderSelect"></select>
+                <input id="noteTitleInput" placeholder="Note Title (e.g. Kinematics Mind Map)" />
+                <button class="btn-primary" onclick="addNoteItem()">Save Note</button>
+              </div>
+            </div>
+            <div id="notesFoldersView" class="grid-2"></div>
+          </section>
+
+          <!-- Settings: Branding, Splash & Maintenance -->
+          <section id="tab-settings" class="admin-panel" style="display:none;">
+            <div style="margin-bottom:16px;">
+              <h1 style="font-size:22px;font-weight:700;">Branding, Opening Logo Timer & Maintenance Mode</h1>
+              <p style="color:var(--muted);font-size:13.5px;">Customize website name, tagline, opening logo duration, and maintenance status.</p>
+            </div>
+            <div class="grid-2">
+              <div class="card">
+                <h3 style="font-size:16px;font-weight:700;margin-bottom:12px;">Branding & Opening Logo</h3>
+                <div style="margin-bottom:10px;">
+                  <label style="font-size:12.5px;font-weight:600;">Website Name</label>
+                  <input id="setBrandName" />
+                </div>
+                <div style="margin-bottom:10px;">
+                  <label style="font-size:12.5px;font-weight:600;">Tagline</label>
+                  <input id="setTagline" />
+                </div>
+                <div style="margin-bottom:14px;">
+                  <label style="font-size:12.5px;font-weight:600;">Opening Logo Duration (Seconds, default 5s)</label>
+                  <input id="setSplashSec" type="number" min="0" max="15" />
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn-primary" onclick="saveSettings()">Save Settings</button>
+                  <button class="btn-ghost" onclick="previewOpeningSplash()">Preview Opening Logo</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3 style="font-size:16px;font-weight:700;margin-bottom:12px;">Maintenance / Under Construction Mode</h3>
+                <div style="margin-bottom:10px;">
+                  <label style="font-size:12.5px;font-weight:600;">Heading</label>
+                  <input id="setMaintHeading" />
+                </div>
+                <div style="margin-bottom:14px;">
+                  <label style="font-size:12.5px;font-weight:600;">Message</label>
+                  <textarea id="setMaintMsg" rows="2"></textarea>
+                </div>
+                <button id="toggleMaintBtn" class="btn-orange" onclick="toggleMaintenance()">Toggle Maintenance ON / OFF</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- STUDENT PANELS -->
+        <div id="studentPanels" style="display:none;">
+          <!-- Student Login / Switcher Bar -->
+          <div class="card" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span style="font-size:13px;font-weight:600;">Active Student:</span>
+              <select id="studentSelect" style="width:240px;" onchange="changeActiveStudent(this.value)"></select>
+            </div>
+            <button class="btn-primary" onclick="openSignupModal()">+ New Student Signup</button>
+          </div>
+
+          <!-- Student Dashboard -->
+          <section id="stab-sDash" class="student-panel">
+            <h1 style="font-size:22px;font-weight:700;margin-bottom:14px;">Student Dashboard</h1>
+            <div id="studentKpis" class="grid-4" style="margin-bottom:18px;"></div>
+            <div class="card">
+              <h3 style="font-size:16px;font-weight:700;margin-bottom:12px;">Published Tests (Attempted / Not Attempted with Date)</h3>
+              <div id="sDashTestsList"></div>
+            </div>
+          </section>
+
+          <!-- Student Tests List -->
+          <section id="stab-sTests" class="student-panel" style="display:none;">
+            <h1 style="font-size:22px;font-weight:700;margin-bottom:14px;">Available Tests</h1>
+            <div id="sTestsGrid" class="grid-2"></div>
+          </section>
+
+          <!-- Pre-Test Instructions Screen -->
+          <section id="stab-sInstructions" class="student-panel" style="display:none;">
+            <div class="card" style="max-width:780px;margin:0 auto;">
+              <span class="badge b-blue" style="margin-bottom:8px;">EXAM INSTRUCTIONS</span>
+              <h2 id="instTestTitle" style="font-size:22px;font-weight:800;margin-bottom:6px;"></h2>
+              <p id="instMeta" style="color:var(--muted);font-size:13.5px;margin-bottom:14px;"></p>
+              <div class="card" style="background:var(--surface-2);margin-bottom:14px;">
+                <h4 style="font-size:14px;font-weight:700;margin-bottom:6px;">Instructions</h4>
+                <div id="instCustomText" style="white-space:pre-line;font-size:14px;"></div>
+              </div>
+              <label style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;margin-bottom:16px;cursor:pointer;">
+                <input id="instAgreeCheck" type="checkbox" style="width:18px;height:18px;" onchange="document.getElementById('startCbtBtn').disabled = !this.checked" />
+                I have read all instructions carefully and am ready to begin the test.
+              </label>
+              <div style="display:flex;gap:10px;">
+                <button class="btn-ghost" onclick="switchStudentTab('sTests')">Back</button>
+                <button id="startCbtBtn" class="btn-primary" disabled onclick="launchCbtExam()">Start Test Now</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Active CBT Screen -->
+          <section id="stab-sCbt" class="student-panel" style="display:none;">
+            <div class="card" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <div>
+                <div id="cbtTestTitle" style="font-size:17px;font-weight:700;"></div>
+                <div id="cbtSaveStatus" style="font-size:12px;color:var(--green);font-weight:600;">Autosaved</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <span class="badge b-blue" id="cbtTimer" style="font-size:15px;padding:6px 12px;">60:00</span>
+                <button class="btn-green" onclick="submitCbtExam()">Submit Test</button>
+              </div>
+            </div>
+
+            <div class="cbt-layout">
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                  <span class="badge b-gray" id="cbtQNum">Question 1</span>
+                  <span class="badge b-blue" id="cbtQMarks">+4 / -1</span>
+                </div>
+                <p id="cbtQText" style="font-size:16px;font-weight:600;margin-bottom:16px;"></p>
+                <div id="cbtOptions" style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;"></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn-ghost" onclick="cbtPrev()">Previous</button>
+                  <button class="btn-orange" onclick="cbtMarkReview()">Mark for Review</button>
+                  <button class="btn-ghost" onclick="cbtClear()">Clear</button>
+                  <button class="btn-primary" onclick="cbtNext()">Save & Next</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <h4 style="font-size:14px;font-weight:700;">Question Palette</h4>
+                <div id="cbtPalette" class="palette-grid"></div>
+                <div style="margin-top:14px;font-size:12px;color:var(--muted);display:grid;gap:6px;">
+                  <div><span class="badge b-green">Green</span> Answered</div>
+                  <div><span class="badge b-red">Red</span> Not Answered</div>
+                  <div><span class="badge b-gray">Gray</span> Not Visited</div>
+                  <div><span class="badge" style="background:var(--purple-bg);color:var(--purple);">Purple</span> Review</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Result & Instant Green/Red Review + PDFs -->
+          <section id="stab-sResult" class="student-panel" style="display:none;">
+            <div id="resultSummaryCard" class="card" style="margin-bottom:16px;"></div>
+            <div class="card">
+              <h3 style="font-size:16px;font-weight:700;margin-bottom:12px;">Question-by-Question Review (Green = Correct, Red = Incorrect)</h3>
+              <div id="resultReviewList"></div>
+            </div>
+          </section>
+
+          <!-- Student History -->
+          <section id="stab-sHistory" class="student-panel" style="display:none;">
+            <h1 style="font-size:22px;font-weight:700;margin-bottom:14px;">My Test History</h1>
+            <div class="card" id="sHistoryList"></div>
+          </section>
+
+          <!-- Student Notes -->
+          <section id="stab-sNotes" class="student-panel" style="display:none;">
+            <h1 style="font-size:22px;font-weight:700;margin-bottom:14px;">Notes & Study PDFs</h1>
+            <div id="sNotesList" class="grid-2"></div>
+          </section>
+
+          <!-- Bookmarks & Mistakes -->
+          <section id="stab-sBookmarks" class="student-panel" style="display:none;">
+            <h1 style="font-size:22px;font-weight:700;margin-bottom:14px;">Bookmarks & Mistake Book</h1>
+            <div class="card" id="sMistakesList"></div>
+          </section>
+
+          <!-- Student Profile -->
+          <section id="stab-sProfile" class="student-panel" style="display:none;">
+            <h1 style="font-size:22px;font-weight:700;margin-bottom:14px;">Student Profile</h1>
+            <div class="card" id="sProfileCard"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div id="signupModal" class="modal-bg">
+    <div class="modal-box" style="max-width:440px;">
+      <h3 style="font-size:18px;font-weight:700;margin-bottom:12px;">Create Student Account</h3>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <input id="suName" placeholder="Full Name" />
+        <input id="suEmail" placeholder="Email or Mobile" />
+        <select id="suCourse"></select>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+          <button class="btn-ghost" onclick="closeModal('signupModal')">Cancel</button>
+          <button class="btn-primary" onclick="createStudentAccount()">Register</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QB Picker Modal -->
+  <div id="qbModal" class="modal-bg">
+    <div class="modal-box">
+      <h3 style="font-size:18px;font-weight:700;margin-bottom:12px;">Select Questions from Bank</h3>
+      <div id="qbModalItems" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;"></div>
+      <div style="text-align:right;">
+        <button class="btn-primary" onclick="closeModal('qbModal')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'EXAM_PREP_FULL_STATE_V1';
+
+    function defaultState() {
+      return {
+        settings: {
+          brandName: 'EXAM PREP.',
+          tagline: 'Your Preparation, Our Mission!',
+          splashSeconds: 5,
+          maintenance: false,
+          maintHeading: 'EXAM PREP. is temporarily under maintenance.',
+          maintMsg: 'We are updating tests and study materials. Please check back soon.'
+        },
+        courses: [
+          { id: 'jee_main', name: 'JEE Main', subjects: ['Physics', 'Chemistry', 'Mathematics'] },
+          { id: 'jee_adv', name: 'JEE Advance', subjects: ['Physics', 'Chemistry', 'Mathematics'] },
+          { id: 'neet', name: 'NEET', subjects: ['Physics', 'Chemistry', 'Biology'] }
+        ],
+        questions: [
+          {
+            id: 'q1', courseId: 'jee_main', subject: 'Physics', chapter: 'Units & Measurements',
+            text: 'Which of the following pairs of physical quantities does NOT have the same dimensions?',
+            options: ['Work and Torque', 'Impulse and Momentum', 'Pressure and Youngs Modulus', 'Stress and Force'],
+            correct: 3, explanation: 'Stress has dimensions of pressure (ML^-1T^-2), whereas Force has dimensions MLT^-2.'
+          },
+          {
+            id: 'q2', courseId: 'jee_main', subject: 'Physics', chapter: 'Units & Measurements',
+            text: 'The SI unit of luminous intensity is:',
+            options: ['Mole', 'Candela', 'Kelvin', 'Ampere'],
+            correct: 1, explanation: 'Candela (cd) is the SI base unit of luminous intensity.'
+          },
+          {
+            id: 'q3', courseId: 'neet', subject: 'Biology', chapter: 'Cell Cycle',
+            text: 'DNA replication takes place in which phase of the cell cycle?',
+            options: ['G1 Phase', 'S Phase', 'G2 Phase', 'M Phase'],
+            correct: 1, explanation: 'Synthesis (S) phase marks the period during which DNA synthesis or replication occurs.'
+          }
+        ],
+        tests: [
+          {
+            id: 't1', courseId: 'jee_main', subject: 'Physics', chapter: 'Units & Measurements',
+            title: 'JEE Main Physics — Units & Measurements Test 01',
+            durationMin: 30, plus: 4, minus: 1, status: 'Published',
+            createdDate: '2026-12-20',
+            instructions: '1. Total 2 questions in sample test.\n2. +4 for correct answer, -1 for incorrect.\n3. Review with Green/Red answers and PDFs unlocks immediately after submission.',
+            questionPdfName: 'JEE_Main_Units_Measurements_QP.pdf',
+            answerPdfName: 'JEE_Main_Units_Measurements_MS.pdf',
+            questions: [
+              { text: 'Which pair does NOT have the same dimensions?', options: ['Work & Torque', 'Impulse & Momentum', 'Pressure & Youngs Modulus', 'Stress & Force'], correct: 3, explanation: 'Stress is force per unit area; Force is mass × acceleration.' },
+              { text: 'SI unit of luminous intensity is:', options: ['Mole', 'Candela', 'Kelvin', 'Ampere'], correct: 1, explanation: 'Candela is the SI base unit for luminous intensity.' }
+            ]
+          }
+        ],
+        students: [
+          { id: 'stu_1', name: 'Aarav Sharma', contact: 'aarav@example.com', courseId: 'jee_main' },
+          { id: 'stu_2', name: 'Priya Nair', contact: 'priya@example.com', courseId: 'jee_main' },
+          { id: 'stu_3', name: 'Rohan Verma', contact: 'rohan@example.com', courseId: 'neet' }
+        ],
+        attempts: [
+          {
+            id: 'att_1', studentId: 'stu_1', testId: 't1', date: '2026-12-20',
+            score: 8, maxScore: 8, correct: 2, wrong: 0, unattempted: 0, accuracy: 100,
+            answers: { 0: 3, 1: 1 }
+          }
+        ],
+        noteFolders: [
+          { id: 'nf_1', name: 'JEE Main — Physics Mind Maps', notes: ['Units & Dimensions Summary', 'Error Analysis Checklist'] },
+          { id: 'nf_2', name: 'NEET — Biology Short Notes', notes: ['Cell Cycle Key Points'] }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let currentRole = 'admin';
+    let selectedCourseId = state.courses[0]?.id || '';
+    let savedCourseId = state.courses[0]?.id || '';
+    let savedSubFilter = 'ALL'; // 'ALL' = Test History, or subject name
+    let studentCourseFilter = 'ALL';
+    let activeStudentId = state.students[0]?.id || '';
+    let tcDraftQuestions = [];
+    let tcQPdfName = '';
+    let tcAPdfName = '';
+    let cbtState = null;
+    let cbtInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return { ...defaultState(), ...JSON.parse(raw) };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark');
+    }
+
+    function resetDemoData() {
+      if (!confirm('Reset all demo data to default?')) return;
+      state = defaultState();
+      saveState();
+      selectedCourseId = state.courses[0].id;
+      savedCourseId = state.courses[0].id;
+      activeStudentId = state.students[0].id;
+      renderAll();
+      showToast('Demo data reset.');
+    }
+
+    function closeSplash(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    function previewOpeningSplash() {
+      const sec = Number(state.settings.splashSeconds || 0);
+      if (sec <= 0) return;
+      const el = document.getElementById('openingSplash');
+      document.getElementById('splashBrandName').innerHTML = escapeHtml(state.settings.brandName);
+      document.getElementById('splashTagline').textContent = state.settings.tagline;
+      document.getElementById('splashFill').style.animationDuration = sec + 's';
+      el.style.display = 'flex';
+      setTimeout(() => { el.style.display = 'none'; }, sec * 1000);
+    }
+
+    function triggerTestCreator() {
+      const splash = document.getElementById('creatorSplash');
+      splash.style.display = 'flex';
+      setTimeout(() => {
+        splash.style.display = 'none';
+        switchAdminTab('testCreator');
+      }, 3000);
+    }
+
+    function setRoleView(role) {
+      currentRole = role;
+      document.getElementById('btnMyView').classList.toggle('active', role === 'admin');
+      document.getElementById('btnUserView').classList.toggle('active', role === 'student');
+      document.getElementById('adminNav').style.display = role === 'admin' ? 'block' : 'none';
+      document.getElementById('studentNav').style.display = role === 'student' ? 'block' : 'none';
+      document.getElementById('adminPanels').style.display = role === 'admin' ? 'block' : 'none';
+      document.getElementById('studentPanels').style.display = role === 'student' ? 'block' : 'none';
+      checkMaintenanceGate();
+      renderAll();
+    }
+
+    function checkMaintenanceGate() {
+      const mScreen = document.getElementById('maintenanceScreen');
+      const mBadge = document.getElementById('maintBadge');
+      mBadge.style.display = state.settings.maintenance ? 'inline-flex' : 'none';
+      document.getElementById('maintHeading').textContent = state.settings.maintHeading;
+      document.getElementById('maintMsg').textContent = state.settings.maintMsg;
+      if (state.settings.maintenance && currentRole === 'student') {
+        mScreen.style.display = 'flex';
+        document.getElementById('mainApp').style.display = 'none';
+      } else {
+        mScreen.style.display = 'none';
+        document.getElementById('mainApp').style.display = 'flex';
+      }
+    }
+
+    function openAdminBypass() {
+      setRoleView('admin');
+      showToast('Admin bypass active.');
+    }
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.admin-panel').forEach(p => p.style.display = 'none');
+      document.querySelectorAll('#adminNav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('tab-' + tab).style.display = 'block';
+      if (tab === 'testCreator') initTestCreatorForm();
+      renderAll();
+    }
+
+    function switchStudentTab(tab) {
+      document.querySelectorAll('.student-panel').forEach(p => p.style.display = 'none');
+      document.querySelectorAll('.s-nav').forEach(b => b.classList.toggle('active', b.dataset.stab === tab));
+      const el = document.getElementById('stab-' + tab);
+      if (el) el.style.display = 'block';
+      renderStudentView();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function getCourseName(id) {
+      return state.courses.find(c => c.id === id)?.name || id;
+    }
+
+    /* Courses & Subjects */
+    function addCourse() {
+      const inp = document.getElementById('newCourseInput');
+      const name = inp.value.trim();
+      if (!name) return showToast('Enter a course name.');
+      const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '_') + '_' + Date.now().toString().slice(-3);
+      state.courses.push({ id, name, subjects: ['General'] });
+      selectedCourseId = id;
+      inp.value = '';
+      saveState();
+      renderAll();
+      showToast(name + ' added across all panels.');
+    }
+
+    function addSubjectToCourse(courseId) {
+      const inp = document.getElementById('newSubInput');
+      const sub = inp.value.trim();
+      if (!sub) return showToast('Enter a subject name.');
+      const course = state.courses.find(c => c.id === courseId);
+      if (!course) return;
+      if (!course.subjects.includes(sub)) course.subjects.push(sub);
+      inp.value = '';
+      saveState();
+      renderAll();
+      showToast(sub + ' added to ' + course.name + ' & Test History.');
+    }
+
+    function renderCreateTestFor() {
+      if (!state.courses.some(c => c.id === selectedCourseId)) {
+        selectedCourseId = state.courses[0]?.id || '';
+      }
+      const row = document.getElementById('courseButtonsRow');
+      row.innerHTML = state.courses.map(c => `
+        <button class="${c.id === selectedCourseId ? 'btn-primary' : 'btn-ghost'}" onclick="selectedCourseId='${c.id}';renderCreateTestFor();">
+          ${escapeHtml(c.name)} (${c.subjects.length})
+        </button>
+      `).join('');
+
+      const c = state.courses.find(x => x.id === selectedCourseId);
+      const box = document.getElementById('selectedCourseBox');
+      if (!c) { box.innerHTML = 'No course selected.'; return; }
+
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h3 style="font-size:18px;font-weight:700;">${escapeHtml(c.name)} — Subjects</h3>
+            <p style="font-size:13px;color:var(--muted);">Click a subject to create a test in it, or add a new subject below.</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <input id="newSubInput" placeholder="Add subject to ${escapeHtml(c.name)}" style="width:210px;" />
+            <button class="btn-primary" onclick="addSubjectToCourse('${c.id}')">+ Subject</button>
+          </div>
+        </div>
+        <div class="grid-3">
+          ${c.subjects.map(s => `
+            <div class="card" style="background:var(--surface-2);">
+              <div style="font-weight:700;font-size:15px;margin-bottom:8px;">#${escapeHtml(s)}</div>
+              <button class="btn-primary" onclick="startTestForSubject('${c.id}','${escapeHtml(s)}')">Create ${escapeHtml(s)} Test</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function startTestForSubject(courseId, subject) {
+      tcDraftQuestions = [
+        { text: '', options: ['', '', '', ''], correct: 0, explanation: '' }
+      ];
+      tcQPdfName = '';
+      tcAPdfName = '';
+      switchAdminTab('testCreator');
+      document.getElementById('tcCourse').value = courseId;
+      populateTcSubjects();
+      document.getElementById('tcSubject').value = subject;
+      document.getElementById('tcTitle').value = '';
+      document.getElementById('tcChapter').value = '';
+      renderTcQuestions();
+    }
+
+    /* Test Creator */
+    function initTestCreatorForm() {
+      const cSel = document.getElementById('tcCourse');
+      const prevC = cSel.value || state.courses[0]?.id;
+      cSel.innerHTML = state.courses.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+      cSel.value = state.courses.some(c => c.id === prevC) ? prevC : (state.courses[0]?.id || '');
+      populateTcSubjects();
+      if (!document.getElementById('tcInstructions').value) {
+        document.getElementById('tcInstructions').value = '1. Read each question carefully before selecting an option.\n2. Marking scheme applies as configured.\n3. Instant answer review and PDFs unlock after submitting.';
+      }
+      if (!tcDraftQuestions.length) {
+        tcDraftQuestions = [{ text: '', options: ['', '', '', ''], correct: 0, explanation: '' }];
+      }
+      document.getElementById('tcQPdf').onchange = e => {
+        tcQPdfName = e.target.files[0]?.name || '';
+        document.getElementById('tcQPdfName').textContent = tcQPdfName ? 'Selected: ' + tcQPdfName : '';
+      };
+      document.getElementById('tcAPdf').onchange = e => {
+        tcAPdfName = e.target.files[0]?.name || '';
+        document.getElementById('tcAPdfName').textContent = tcAPdfName ? 'Selected: ' + tcAPdfName : '';
+      };
+      renderTcQuestions();
+    }
+
+    function populateTcSubjects() {
+      const cid = document.getElementById('tcCourse').value;
+      const c = state.courses.find(x => x.id === cid);
+      const sSel = document.getElementById('tcSubject');
+      const subs = c?.subjects || ['General'];
+      sSel.innerHTML = subs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+    }
+
+    function addBlankQuestion() {
+      tcDraftQuestions.push({ text: '', options: ['', '', '', ''], correct: 0, explanation: '' });
+      renderTcQuestions();
+    }
+
+    function removeDraftQ(idx) {
+      if (tcDraftQuestions.length <= 1) return showToast('At least 1 question is required.');
+      tcDraftQuestions.splice(idx, 1);
+      renderTcQuestions();
+    }
+
+    function renderTcQuestions() {
+      document.getElementById('tcQCount').textContent = tcDraftQuestions.length;
+      const box = document.getElementById('tcQuestionsList');
+      box.innerHTML = tcDraftQuestions.map((q, i) => `
+        <div class="card" style="background:var(--surface-2);margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong>Question ${i + 1}</strong>
+            <button class="btn-red" onclick="removeDraftQ(${i})">Remove</button>
+          </div>
+          <input placeholder="Question statement" value="${escapeHtml(q.text)}" oninput="tcDraftQuestions[${i}].text=this.value" style="margin-bottom:8px;" />
+          <div class="grid-2" style="margin-bottom:8px;">
+            ${[0,1,2,3].map(o => `
+              <input placeholder="Option ${o+1}" value="${escapeHtml(q.options[o]||'')}" oninput="tcDraftQuestions[${i}].options[${o}]=this.value" />
+            `).join('')}
+          </div>
+          <div class="grid-2">
+            <div>
+              <label style="font-size:12px;font-weight:600;">Correct Option</label>
+              <select onchange="tcDraftQuestions[${i}].correct=Number(this.value)">
+                ${[0,1,2,3].map(o => `<option value="${o}" ${q.correct===o?'selected':''}>Option ${o+1}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label style="font-size:12px;font-weight:600;">Explanation (Shown after test)</label>
+              <input placeholder="Solution / explanation" value="${escapeHtml(q.explanation||'')}" oninput="tcDraftQuestions[${i}].explanation=this.value" />
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveTestRecord(status) {
+      const courseId = document.getElementById('tcCourse').value;
+      const subject = document.getElementById('tcSubject').value;
+      const chapter = document.getElementById('tcChapter').value.trim() || 'General';
+      const title = document.getElementById('tcTitle').value.trim() || `${getCourseName(courseId)} ${subject} Test`;
+      const durationMin = Math.max(1, Number(document.getElementById('tcDuration').value || 30));
+      const plus = Number(document.getElementById('tcPlus').value || 4);
+      const minus = Number(document.getElementById('tcMinus').value || 1);
+      const instructions = document.getElementById('tcInstructions').value;
+
+      const cleanQs = tcDraftQuestions.map((q, idx) => ({
+        text: q.text.trim() || `Question ${idx + 1}`,
+        options: q.options.map((op, oi) => op.trim() || `Option ${oi + 1}`),
+        correct: Number(q.correct || 0),
+        explanation: q.explanation.trim() || 'Correct option selected per answer key.'
+      }));
+
+      const newTest = {
+        id: 't_' + Date.now(),
+        courseId, subject, chapter, title, durationMin, plus, minus,
+        status,
+        createdDate: new Date().toISOString().slice(0, 10),
+        instructions,
+        questionPdfName: tcQPdfName,
+        answerPdfName: tcAPdfName,
+        questions: cleanQs
+      };
+
+      state.tests.unshift(newTest);
+      saveState();
+      savedCourseId = courseId;
+      savedSubFilter = 'ALL';
+      showToast(`Test "${title}" saved as ${status}.`);
+      switchAdminTab('savedTests');
+    }
+
+    /* 3. Saved Tests & History */
+    function renderSavedTests() {
+      if (!state.courses.some(c => c.id === savedCourseId)) {
+        savedCourseId = state.courses[0]?.id || '';
+      }
+      const cTabs = document.getElementById('savedCourseTabs');
+      cTabs.innerHTML = state.courses.map(c => `
+        <button class="${c.id === savedCourseId ? 'btn-primary' : 'btn-ghost'}" onclick="savedCourseId='${c.id}';savedSubFilter='ALL';renderSavedTests();">
+          ${escapeHtml(c.name)}
+        </button>
+      `).join('');
+
+      const c = state.courses.find(x => x.id === savedCourseId);
+      const subRow = document.getElementById('savedSubButtons');
+      if (!c) { subRow.innerHTML = ''; return; }
+
+      const subs = ['ALL', ...c.subjects];
+      subRow.innerHTML = subs.map(s => `
+        <button class="${savedSubFilter === s ? 'btn-primary' : 'btn-ghost'}" onclick="savedSubFilter='${escapeHtml(s)}';renderSavedTests();">
+          ${s === 'ALL' ? 'Test History (All Tests & Dates)' : '#' + escapeHtml(s)}
+        </button>
+      `).join('');
+
+      const list = state.tests.filter(t => t.courseId === c.id && (savedSubFilter === 'ALL' || t.subject === savedSubFilter));
+      const container = document.getElementById('savedTestsContainer');
+      if (!list.length) {
+        container.innerHTML = `<div class="card"><p style="color:var(--muted);">No tests in ${escapeHtml(c.name)} (${savedSubFilter === 'ALL' ? 'Test History' : savedSubFilter}) yet.</p></div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="card" style="margin-bottom:12px;">
+          <strong>${escapeHtml(c.name)} — ${savedSubFilter === 'ALL' ? 'Complete Test History (Sorted by Date)' : savedSubFilter + ' Tests'}</strong>
+        </div>
+        <div class="grid-2">
+          ${list.map(t => `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
+                <div>
+                  <span class="badge b-gray">Date: ${escapeHtml(t.createdDate)}</span>
+                  <span class="badge b-blue">${escapeHtml(t.subject)}</span>
+                  <span class="badge ${t.status === 'Published' ? 'b-green' : 'b-orange'}">${t.status}</span>
+                </div>
+              </div>
+              <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">${escapeHtml(t.title)}</h3>
+              <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">
+                ${t.questions.length} Questions • ${t.durationMin} Mins • +${t.plus}/-${t.minus}
+                ${t.questionPdfName ? ' • Q-PDF: ' + escapeHtml(t.questionPdfName) : ''}
+                ${t.answerPdfName ? ' • Ans-PDF: ' + escapeHtml(t.answerPdfName) : ''}
+              </p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                ${t.status !== 'Published'
+                  ? `<button class="btn-green" onclick="setTestStatus('${t.id}','Published')">Publish</button>`
+                  : `<button class="btn-orange" onclick="setTestStatus('${t.id}','Draft')">Unpublish</button>`
+                }
+                <button class="btn-ghost" onclick="copyTestShareText('${t.id}')">Copy Share Info</button>
+                <button class="btn-red" onclick="deleteTest('${t.id}')">Delete</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function setTestStatus(id, status) {
+      const t = state.tests.find(x => x.id === id);
+      if (!t) return;
+      t.status = status;
+      saveState();
+      renderAll();
+      showToast(`${t.title} is now ${status} in ${getCourseName(t.courseId)} → ${t.subject}.`);
+    }
+
+    function deleteTest(id) {
+      if (!confirm('Delete this test?')) return;
+      state.tests = state.tests.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+      showToast('Test deleted.');
+    }
+
+    function copyTestShareText(id) {
+      const t = state.tests.find(x => x.id === id);
+      if (!t) return;
+      const txt = `EXAM PREP. Test: ${t.title}\nCourse: ${getCourseName(t.courseId)} | Subject: ${t.subject}\nDate: ${t.createdDate} | Duration: ${t.durationMin} mins`;
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      showToast('Test details copied for Telegram/WhatsApp.');
+    }
+
+    /* Question Bank */
+    function openNewQbModal() {
+      const text = prompt('Enter Question Text:');
+      if (!text) return;
+      const o1 = prompt('Option 1:') || 'Option 1';
+      const o2 = prompt('Option 2:') || 'Option 2';
+      const o3 = prompt('Option 3:') || 'Option 3';
+      const o4 = prompt('Option 4:') || 'Option 4';
+      const corr = Math.min(4, Math.max(1, Number(prompt('Correct option number (1-4):', '1') || 1))) - 1;
+      const exp = prompt('Explanation:') || '';
+      state.questions.unshift({
+        id: 'q_' + Date.now(), courseId: state.courses[0].id, subject: state.courses[0].subjects[0] || 'General',
+        chapter: 'General', text, options: [o1, o2, o3, o4], correct: corr, explanation: exp
+      });
+      saveState();
+      renderQb();
+      showToast('Question added to Question Bank.');
+    }
+
+    function openQbPicker() {
+      const box = document.getElementById('qbModalItems');
+      box.innerHTML = state.questions.map(q => `
+        <div class="card" style="background:var(--surface-2);display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <span class="badge b-blue">${getCourseName(q.courseId)} • ${escapeHtml(q.subject)}</span>
+            <div style="font-weight:600;margin-top:4px;">${escapeHtml(q.text)}</div>
+          </div>
+          <button class="btn-primary" onclick='addQbQuestionToTest(${JSON.stringify(q.id)})'>Add</button>
+        </div>
+      `).join('');
+      openModal('qbModal');
+    }
+
+    function addQbQuestionToTest(qid) {
+      const q = state.questions.find(x => x.id === qid);
+      if (!q) return;
+      tcDraftQuestions.push({ text: q.text, options: [...q.options], correct: q.correct, explanation: q.explanation });
+      renderTcQuestions();
+      showToast('Added question from bank.');
+    }
+
+    function renderQb() {
+      const el = document.getElementById('qbList');
+      if (!el) return;
+      el.innerHTML = state.questions.map((q, i) => `
+        <div style="padding:12px 0;border-bottom:1px solid var(--border);">
+          <span class="badge b-blue">${getCourseName(q.courseId)} • ${escapeHtml(q.subject)}</span>
+          <div style="font-weight:600;margin:6px 0;">${i+1}. ${escapeHtml(q.text)}</div>
+          <div style="font-size:13px;color:var(--green);">Correct: Option ${q.correct+1} (${escapeHtml(q.options[q.correct]||'')})</div>
+        </div>
+      `).join('');
+    }
+
+    /* Students & Rankings */
+    function renderStudentsPanel() {
+      const btns = document.getElementById('studentCourseFilterBtns');
+      btns.innerHTML = `
+        <button class="${studentCourseFilter==='ALL'?'btn-primary':'btn-ghost'}" onclick="studentCourseFilter='ALL';renderStudentsPanel();">All Courses (${state.students.length})</button>
+        ${state.courses.map(c => {
+          const cnt = state.students.filter(s => s.courseId === c.id).length;
+          return `<button class="${studentCourseFilter===c.id?'btn-primary':'btn-ghost'}" onclick="studentCourseFilter='${c.id}';renderStudentsPanel();">${escapeHtml(c.name)} (${cnt})</button>`;
+        }).join('')}
+      `;
+
+      const list = state.students
+        .filter(s => studentCourseFilter === 'ALL' || s.courseId === studentCourseFilter)
+        .map(s => {
+          const atts = state.attempts.filter(a => a.studentId === s.id);
+          const totalScore = atts.reduce((sum, a) => sum + Number(a.score || 0), 0);
+          const avgAcc = atts.length ? Math.round(atts.reduce((sum, a) => sum + Number(a.accuracy || 0), 0) / atts.length) : 0;
+          return { ...s, attemptsCount: atts.length, totalScore, avgAcc };
+        })
+        .sort((a, b) => b.totalScore - a.totalScore);
+
+      document.getElementById('studentsSummaryBar').textContent =
+        `Total Students Shown: ${list.length} | Filter: ${studentCourseFilter === 'ALL' ? 'All Courses' : getCourseName(studentCourseFilter)}`;
+
+      const tbody = document.getElementById('studentsTableBody');
+      tbody.innerHTML = list.map((s, idx) => `
+        <tr>
+          <td><strong>#${idx + 1}</strong></td>
+          <td>${escapeHtml(s.name)}</td>
+          <td>${escapeHtml(s.id)}</td>
+          <td><span class="badge b-blue">${escapeHtml(getCourseName(s.courseId))}</span></td>
+          <td>${s.attemptsCount}</td>
+          <td><strong>${s.totalScore}</strong></td>
+          <td>${s.avgAcc}%</td>
+        </tr>
+      `).join('');
+    }
+
+    function openSignupModal() {
+      const sel = document.getElementById('suCourse');
+      sel.innerHTML = state.courses.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+      openModal('signupModal');
+    }
+
+    function createStudentAccount() {
+      const name = document.getElementById('suName').value.trim();
+      const contact = document.getElementById('suEmail').value.trim();
+      const courseId = document.getElementById('suCourse').value;
+      if (!name) return showToast('Enter student name.');
+      const stu = { id: 'stu_' + Date.now().toString().slice(-4), name, contact: contact || 'student@examprep.in', courseId };
+      state.students.push(stu);
+      activeStudentId = stu.id;
+      saveState();
+      closeModal('signupModal');
+      renderAll();
+      showToast('Student registered and added to Admin Students panel.');
+    }
+
+    /* Reports & CSV */
+    function renderReports() {
+      const tbody = document.getElementById('reportsTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = state.attempts.map(a => {
+        const stu = state.students.find(s => s.id === a.studentId);
+        const t = state.tests.find(x => x.id === a.testId);
+        return `
+          <tr>
+            <td>${escapeHtml(stu?.name || a.studentId)}</td>
+            <td>${escapeHtml(t?.title || a.testId)}</td>
+            <td>${t ? escapeHtml(getCourseName(t.courseId) + ' / ' + t.subject) : '-'}</td>
+            <td>${escapeHtml(a.date)}</td>
+            <td><strong>${a.score} / ${a.maxScore}</strong></td>
+            <td>${a.accuracy}%</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportAttemptsCsv() {
+      const rows = [['Student', 'Test', 'Date', 'Score', 'MaxScore', 'Accuracy']];
+      state.attempts.forEach(a => {
+        const stu = state.students.find(s => s.id === a.studentId)?.name || a.studentId;
+        const t = state.tests.find(x => x.id === a.testId)?.title || a.testId;
+        rows.push([stu, t, a.date, a.score, a.maxScore, a.accuracy + '%']);
+      });
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'exam_prep_reports.csv'; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /* Notes */
+    function addNoteFolder() {
+      const name = document.getElementById('noteFolderName').value.trim();
+      if (!name) return showToast('Enter folder name.');
+      state.noteFolders.push({ id: 'nf_' + Date.now(), name, notes: [] });
+      document.getElementById('noteFolderName').value = '';
+      saveState();
+      renderNotes();
+      showToast('Folder created.');
+    }
+
+    function addNoteItem() {
+      const fid = document.getElementById('noteFolderSelect').value;
+      const title = document.getElementById('noteTitleInput').value.trim();
+      const f = state.noteFolders.find(x => x.id === fid);
+      if (!f || !title) return showToast('Select folder and enter note title.');
+      f.notes.push(title);
+      document.getElementById('noteTitleInput').value = '';
+      saveState();
+      renderNotes();
+      showToast('Note added.');
+    }
+
+    function renderNotes() {
+      const sel = document.getElementById('noteFolderSelect');
+      if (sel) sel.innerHTML = state.noteFolders.map(f => `<option value="${f.id}">${escapeHtml(f.name)}</option>`).join('');
+      const box = document.getElementById('notesFoldersView');
+      if (!box) return;
+      box.innerHTML = state.noteFolders.map(f => `
+        <div class="card">
+          <h4 style="font-size:15px;font-weight:700;margin-bottom:8px;">Folder: ${escapeHtml(f.name)}</h4>
+          ${f.notes.length ? `<ul style="padding-left:18px;font-size:13.5px;">${f.notes.map(n => `<li>${escapeHtml(n)}</li>`).join('')}</ul>` : `<p style="color:var(--muted);font-size:13px;">No notes inside yet.</p>`}
+        </div>
+      `).join('');
+    }
+
+    /* Settings */
+    function renderSettingsForm() {
+      document.getElementById('setBrandName').value = state.settings.brandName;
+      document.getElementById('setTagline').value = state.settings.tagline;
+      document.getElementById('setSplashSec').value = state.settings.splashSeconds;
+      document.getElementById('setMaintHeading').value = state.settings.maintHeading;
+      document.getElementById('setMaintMsg').value = state.settings.maintMsg;
+    }
+
+    function saveSettings() {
+      state.settings.brandName = document.getElementById('setBrandName').value.trim() || 'EXAM PREP.';
+      state.settings.tagline = document.getElementById('setTagline').value.trim() || 'Your Preparation, Our Mission!';
+      state.settings.splashSeconds = Math.max(0, Math.min(15, Number(document.getElementById('setSplashSec').value || 0)));
+      state.settings.maintHeading = document.getElementById('setMaintHeading').value.trim() || state.settings.maintHeading;
+      state.settings.maintMsg = document.getElementById('setMaintMsg').value.trim() || state.settings.maintMsg;
+      saveState();
+      renderAll();
+      showToast('Settings saved.');
+    }
+
+    function toggleMaintenance() {
+      state.settings.maintenance = !state.settings.maintenance;
+      saveState();
+      checkMaintenanceGate();
+      showToast('Maintenance Mode: ' + (state.settings.maintenance ? 'ON' : 'OFF'));
+    }
+
+    /* Student View */
+    function changeActiveStudent(id) {
+      activeStudentId = id;
+      renderStudentView();
+    }
+
+    function renderStudentView() {
+      const sel = document.getElementById('studentSelect');
+      sel.innerHTML = state.students.map(s => `<option value="${s.id}" ${s.id===activeStudentId?'selected':''}>${escapeHtml(s.name)} (${escapeHtml(getCourseName(s.courseId))})</option>`).join('');
+      const stu = state.students.find(s => s.id === activeStudentId) || state.students[0];
+      if (!stu) return;
+      document.getElementById('activeStudentPill').style.display = 'inline-flex';
+      document.getElementById('activeStudentPill').textContent = `Student: ${stu.name}`;
+
+      const publishedTests = state.tests.filter(t => t.status === 'Published');
+      const stuAttempts = state.attempts.filter(a => a.studentId === stu.id);
+      const avgScore = stuAttempts.length ? Math.round(stuAttempts.reduce((s,a)=>s+a.score,0)/stuAttempts.length) : 0;
+
+      document.getElementById('studentKpis').innerHTML = `
+        <div class="card"><div style="color:var(--muted);font-size:12.5px;">Published Tests</div><div style="font-size:24px;font-weight:800;">${publishedTests.length}</div></div>
+        <div class="card"><div style="color:var(--muted);font-size:12.5px;">Attempted</div><div style="font-size:24px;font-weight:800;color:var(--green);">${stuAttempts.length}</div></div>
+        <div class="card"><div style="color:var(--muted);font-size:12.5px;">Not Attempted</div><div style="font-size:24px;font-weight:800;color:var(--red);">${Math.max(0, publishedTests.length - stuAttempts.length)}</div></div>
+        <div class="card"><div style="color:var(--muted);font-size:12.5px;">Average Score</div><div style="font-size:24px;font-weight:800;color:var(--primary);">${avgScore}</div></div>
+      `;
+
+      const testRowsHtml = publishedTests.map(t => {
+        const att = stuAttempts.find(a => a.testId === t.id);
+        const isAttempted = Boolean(att);
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);">
+            <div>
+              <div style="font-weight:700;">${escapeHtml(t.title)}</div>
+              <div style="font-size:12.5px;color:var(--muted);">
+                ${escapeHtml(getCourseName(t.courseId))} • ${escapeHtml(t.subject)} • Test Date: ${escapeHtml(t.createdDate)}
+                ${att ? ` • Attempted on: ${escapeHtml(att.date)} • Score: ${att.score}/${att.maxScore}` : ''}
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="badge ${isAttempted ? 'b-green' : 'b-red'}">${isAttempted ? 'Attempted' : 'Not Attempted'}</span>
+              <button class="btn-primary" onclick="openInstructionsPage('${t.id}')">${isAttempted ? 'Re-Attempt' : 'Start Test'}</button>
+            </div>
+          </div>
+        `;
+      }).join('') || `<p style="color:var(--muted);">No published tests yet.</p>`;
+
+      document.getElementById('sDashTestsList').innerHTML = testRowsHtml;
+      document.getElementById('sTestsGrid').innerHTML = publishedTests.map(t => {
+        const att = stuAttempts.find(a => a.testId === t.id);
+        return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span class="badge b-blue">${escapeHtml(getCourseName(t.courseId))} • ${escapeHtml(t.subject)}</span>
+              <span class="badge ${att ? 'b-green' : 'b-red'}">${att ? 'Attempted' : 'Not Attempted'}</span>
+            </div>
+            <h3 style="font-size:16px;font-weight:700;margin-bottom:4px;">${escapeHtml(t.title)}</h3>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Date: ${escapeHtml(t.createdDate)} • ${t.questions.length} Qs • ${t.durationMin} Mins</p>
+            <button class="btn-primary" onclick="openInstructionsPage('${t.id}')">Start Test</button>
+          </div>
+        `;
+      }).join('') || `<div class="card"><p style="color:var(--muted);">No published tests available.</p></div>`;
+
+      document.getElementById('sHistoryList').innerHTML = stuAttempts.length ? stuAttempts.map(a => {
+        const t = state.tests.find(x => x.id === a.testId);
+        return `
+          <div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <div>
+              <strong>${escapeHtml(t?.title || a.testId)}</strong>
+              <div style="font-size:12.5px;color:var(--muted);">Date: ${escapeHtml(a.date)} • Accuracy: ${a.accuracy}%</div>
+            </div>
+            <span class="badge b-green">Score: ${a.score} / ${a.maxScore}</span>
+          </div>
+        `;
+      }).join('') : `<p style="color:var(--muted);">No attempts yet.</p>`;
+
+      document.getElementById('sNotesList').innerHTML = state.noteFolders.map(f => `
+        <div class="card">
+          <h4 style="font-weight:700;margin-bottom:6px;">${escapeHtml(f.name)}</h4>
+          ${f.notes.length ? `<ul style="padding-left:18px;font-size:13.5px;">${f.notes.map(n => `<li>${escapeHtml(n)}</li>`).join('')}</ul>` : `<p style="color:var(--muted);font-size:13px;">Empty folder.</p>`}
+        </div>
+      `).join('');
+
+      document.getElementById('sMistakesList').innerHTML = `<p style="color:var(--muted);">Attempt a test to see incorrect or reviewed questions here.</p>`;
+      document.getElementById('sProfileCard').innerHTML = `
+        <p><strong>Name:</strong> ${escapeHtml(stu.name)}</p>
+        <p><strong>Account ID:</strong> ${escapeHtml(stu.id)}</p>
+        <p><strong>Contact:</strong> ${escapeHtml(stu.contact)}</p>
+        <p><strong>Course:</strong> ${escapeHtml(getCourseName(stu.courseId))}</p>
+      `;
+    }
+
+    function openInstructionsPage(testId) {
+      const t = state.tests.find(x => x.id === testId);
+      if (!t) return;
+      cbtState = {
+        test: t,
+        qIndex: 0,
+        answers: {},
+        review: {},
+        visited: { 0: true },
+        remainingSec: t.durationMin * 60
+      };
+      document.getElementById('instTestTitle').textContent = t.title;
+      document.getElementById('instMeta').textContent = `${getCourseName(t.courseId)} • ${t.subject} • ${t.questions.length} Questions • ${t.durationMin} Mins • +${t.plus} / -${t.minus}`;
+      document.getElementById('instCustomText').textContent = t.instructions || 'Follow standard exam guidelines.';
+      document.getElementById('instAgreeCheck').checked = false;
+      document.getElementById('startCbtBtn').disabled = true;
+      switchStudentTab('sInstructions');
+    }
+
+    function launchCbtExam() {
+      switchStudentTab('sCbt');
+      renderCbtQuestion();
+      clearInterval(cbtInterval);
+      cbtInterval = setInterval(() => {
+        if (!cbtState) return;
+        cbtState.remainingSec--;
+        updateCbtTimerLabel();
+        if (cbtState.remainingSec <= 0) {
+          clearInterval(cbtInterval);
+          submitCbtExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateCbtTimerLabel() {
+      const s = Math.max(0, cbtState.remainingSec);
+      const m = Math.floor(s / 60);
+      const sec = s % 60;
+      document.getElementById('cbtTimer').textContent = `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+    }
+
+    function renderCbtQuestion() {
+      const t = cbtState.test;
+      const idx = cbtState.qIndex;
+      const q = t.questions[idx];
+      cbtState.visited[idx] = true;
+      updateCbtTimerLabel();
+
+      document.getElementById('cbtTestTitle').textContent = t.title;
+      document.getElementById('cbtQNum').textContent = `Question ${idx + 1} of ${t.questions.length}`;
+      document.getElementById('cbtQMarks').textContent = `+${t.plus} / -${t.minus}`;
+      document.getElementById('cbtQText').textContent = q.text;
+
+      const chosen = cbtState.answers[idx];
+      document.getElementById('cbtOptions').innerHTML = q.options.map((op, oi) => `
+        <label class="card" style="padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer;border-color:${chosen===oi?'var(--primary)':'var(--border)'};">
+          <input type="radio" name="cbtOpt" ${chosen===oi?'checked':''} onchange="selectCbtOption(${oi})" style="width:auto;" />
+          <span><strong>${String.fromCharCode(65+oi)}.</strong> ${escapeHtml(op)}</span>
+        </label>
+      `).join('');
+
+      document.getElementById('cbtPalette').innerHTML = t.questions.map((_, i) => {
+        let cls = 'p-not-visited';
+        if (cbtState.review[i]) cls = 'p-review';
+        else if (cbtState.answers[i] !== undefined) cls = 'p-ans';
+        else if (cbtState.visited[i]) cls = 'p-not-ans';
+        if (i === idx) cls += ' p-current';
+        return `<button class="pal-btn ${cls}" onclick="cbtState.qIndex=${i};renderCbtQuestion();">${i+1}</button>`;
+      }).join('');
+    }
+
+    function selectCbtOption(oi) {
+      cbtState.answers[cbtState.qIndex] = oi;
+      document.getElementById('cbtSaveStatus').textContent = 'Autosaved';
+      renderCbtQuestion();
+    }
+
+    function cbtClear() {
+      delete cbtState.answers[cbtState.qIndex];
+      renderCbtQuestion();
+    }
+
+    function cbtMarkReview() {
+      cbtState.review[cbtState.qIndex] = !cbtState.review[cbtState.qIndex];
+      renderCbtQuestion();
+    }
+
+    function cbtNext() {
+      if (cbtState.qIndex < cbtState.test.questions.length - 1) cbtState.qIndex++;
+      renderCbtQuestion();
+    }
+
+    function cbtPrev() {
+      if (cbtState.qIndex > 0) cbtState.qIndex--;
+      renderCbtQuestion();
+    }
+
+    function downloadSamplePdf(filename, label) {
+      const content = `%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<< /Root 1 0 R >>\n%%EOF\n% EXAM PREP - ${label}: ${filename}`;
+      const blob = new Blob([content], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function submitCbtExam(auto = false) {
+      if (!auto && !confirm('Submit test now?')) return;
+      clearInterval(cbtInterval);
+      const t = cbtState.test;
+      let correct = 0, wrong = 0, unattempted = 0, score = 0;
+
+      t.questions.forEach((q, idx) => {
+        const ans = cbtState.answers[idx];
+        if (ans === undefined) {
+          unattempted++;
+        } else if (ans === q.correct) {
+          correct++;
+          score += t.plus;
+        } else {
+          wrong++;
+          score -= t.minus;
+        }
+      });
+
+      const maxScore = t.questions.length * t.plus;
+      const attempted = correct + wrong;
+      const accuracy = attempted ? Math.round((correct / attempted) * 100) : 0;
+
+      const attemptRecord = {
+        id: 'att_' + Date.now(),
+        studentId: activeStudentId,
+        testId: t.id,
+        date: new Date().toISOString().slice(0, 10),
+        score, maxScore, correct, wrong, unattempted, accuracy,
+        answers: { ...cbtState.answers }
+      };
+
+      state.attempts.unshift(attemptRecord);
+      saveState();
+
+      document.getElementById('resultSummaryCard').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <span class="badge b-green">SUBMITTED</span>
+            <h2 style="font-size:22px;font-weight:800;margin-top:6px;">${escapeHtml(t.title)}</h2>
+            <p style="color:var(--muted);font-size:13.5px;">Score: <strong>${score} / ${maxScore}</strong> • Correct: <span style="color:var(--green);font-weight:700;">${correct}</span> • Wrong: <span style="color:var(--red);font-weight:700;">${wrong}</span> • Unattempted: ${unattempted} • Accuracy: ${accuracy}%</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-primary" onclick="downloadSamplePdf('${escapeHtml(t.questionPdfName || t.id + '_Questions.pdf')}','Question PDF')">Download Question PDF</button>
+            <button class="btn-ghost" onclick="downloadSamplePdf('${escapeHtml(t.answerPdfName || t.id + '_AnswerSheet.pdf')}','Answer Sheet PDF')">Download Answer Sheet PDF</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('resultReviewList').innerHTML = t.questions.map((q, idx) => {
+        const chosen = cbtState.answers[idx];
+        const isCorrect = chosen === q.correct;
+        const isUnatt = chosen === undefined;
+        const statusColor = isUnatt ? 'var(--muted)' : (isCorrect ? 'var(--green)' : 'var(--red)');
+        const statusBg = isUnatt ? 'var(--surface-2)' : (isCorrect ? 'var(--green-bg)' : 'var(--red-bg)');
+
+        return `
+          <div class="card" style="background:${statusBg};border-color:${statusColor};margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Q${idx+1}. ${escapeHtml(q.text)}</strong>
+              <span class="badge ${isUnatt ? 'b-gray' : (isCorrect ? 'b-green' : 'b-red')}">${isUnatt ? 'Unattempted' : (isCorrect ? 'Correct' : 'Incorrect')}</span>
+            </div>
+            <div style="font-size:13.5px;margin-bottom:4px;">
+              Your Answer: <strong style="color:${statusColor};">${isUnatt ? 'None' : escapeHtml(q.options[chosen])}</strong>
+            </div>
+            <div style="font-size:13.5px;color:var(--green);font-weight:700;">
+              Correct Answer: ${escapeHtml(q.options[q.correct])}
+            </div>
+            ${q.explanation ? `<div style="font-size:13px;color:var(--muted);margin-top:6px;">Explanation: ${escapeHtml(q.explanation)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      switchStudentTab('sResult');
+      showToast('Test submitted! Review & PDFs unlocked.');
+    }
+
+    function renderDashboard() {
+      document.getElementById('dashStats').innerHTML = `
+        <div class="card"><div style="color:var(--muted);font-size:12.5px;">Total Courses</div><div style="font-size:24px;font-weight:800;">${state.courses.length}</div></div>
+        <div class="card"><div style="color:var(--muted);font-size:12.5px;">Total Tests</div><div style="font-size:24px;font-weight:800;color:var(--primary);">${state.tests.length}</div></div>
+        <div class="card"><div style="color:var(--muted);font-size:12.5px;">Total Students</div><div style="font-size:24px;font-weight:800;color:var(--green);">${state.students.length}</div></div>
+        <div class="card"><div style="color:var(--muted);font-size:12.5px;">Total Attempts</div><div style="font-size:24px;font-weight:800;">${state.attempts.length}</div></div>
+      `;
+      document.getElementById('dashCourseList').innerHTML = state.courses.map(c => `
+        <div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;">
+          <strong>${escapeHtml(c.name)}</strong>
+          <span class="badge b-blue">${c.subjects.length} Subjects</span>
+        </div>
+      `).join('');
+      document.getElementById('dashRecentAttempts').innerHTML = state.attempts.slice(0, 5).map(a => {
+        const stu = state.students.find(s => s.id === a.studentId)?.name || a.studentId;
+        const t = state.tests.find(x => x.id === a.testId)?.title || a.testId;
+        return `<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;"><strong>${escapeHtml(stu)}</strong> scored <strong>${a.score}/${a.maxScore}</strong> in ${escapeHtml(t)} (${escapeHtml(a.date)})</div>`;
+      }).join('') || `<p style="color:var(--muted);font-size:13px;">No attempts yet.</p>`;
+    }
+
+    function renderBranding() {
+      document.title = `${state.settings.brandName} — ${state.settings.tagline}`;
+      document.getElementById('sidebarBrand').innerHTML = escapeHtml(state.settings.brandName);
+      document.getElementById('sidebarTag').textContent = state.settings.tagline;
+      const words = state.settings.brandName.trim().split(/\s+/);
+      document.getElementById('sidebarLogo').textContent = ((words[0]?.[0] || 'E') + (words[1]?.[0] || 'P')).toUpperCase();
+    }
+
+    function renderAll() {
+      renderBranding();
+      renderDashboard();
+      renderCreateTestFor();
+      renderSavedTests();
+      renderQb();
+      renderStudentsPanel();
+      renderReports();
+      renderNotes();
+      renderSettingsForm();
+      if (currentRole === 'student') renderStudentView();
+    }
+
+    renderAll();
+    previewOpeningSplash();
+  </script>
+</body>
+</html>
